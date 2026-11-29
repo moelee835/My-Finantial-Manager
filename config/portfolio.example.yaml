@@ -1,0 +1,67 @@
+# 복사해서 사용: cp config/portfolio.example.yaml config/portfolio.yaml
+# 모든 비중은 "전체 자산" 대비 비율입니다 (0.20 = 20%).
+
+accounts:
+  # 삼성증권: 개인용 매매 API가 없어 수동 계좌로 관리합니다.
+  # 아래 값은 최초 1회 data/account_samsung.json 으로 복사되고, 이후에는 봇(체결 기록, !import CSV, 대화)으로 갱신됩니다.
+  - id: samsung
+    name: 삼성증권
+    broker: manual
+    cash: 2000000
+    holdings:
+      - { symbol: "005930", name: 삼성전자, quantity: 150, avg_price: 61000 }
+      - { symbol: "000660", name: SK하이닉스, quantity: 20, avg_price: 150000 }
+
+  # 키움증권 REST API: 한도 내 자동매매 계좌. env: mock(모의투자) → 검증 후 real
+  - id: kiwoom
+    name: 키움증권
+    broker: kiwoom
+    env: mock
+
+  # 키움 키 없이 자동매매 흐름만 시험하려면 위 kiwoom 대신 paper 계좌를 쓰세요.
+  # - id: paper
+  #   name: 모의계좌
+  #   broker: paper
+  #   cash: 10000000
+
+# 증권 계좌 밖 자산 (최초 1회 data/manual_assets.json 으로 복사)
+manual_assets:
+  - { name: 정기예금, asset_class: 현금, value: 30000000 }
+  - { name: 채권형 펀드, asset_class: 채권, value: 10000000 }
+
+# 목표 비중 (종목별, 전체 자산 대비). 여기 있는 종목만 매수/리밸런싱 대상입니다.
+targets:
+  - { symbol: "005930", name: 삼성전자, asset_class: 주식, weight: 0.15 }
+  - { symbol: "000660", name: SK하이닉스, asset_class: 주식, weight: 0.05 }
+  - { symbol: "069500", name: KODEX 200, asset_class: 주식, weight: 0.20 }
+  - { symbol: "148070", name: KOSEF 국고채10년, asset_class: 채권, weight: 0.10 }
+
+# (선택) 자산군 목표 - 보고용. 생략하면 targets의 합으로 계산됩니다.
+asset_classes:
+  주식: 0.40
+  채권: 0.25
+  현금: 0.35
+
+rebalance:
+  band: 0.02               # 목표 대비 ±2%p 넘게 벗어날 때만 매매
+  min_trade_amount: 100000 # 10만원 미만 매매는 생략
+  cash_buffer: 300000      # 계좌마다 남겨둘 현금
+  preferred_account: kiwoom  # 매수/매도를 먼저 배정할 계좌 (자동 계좌 권장)
+  daily_check_executes: true # 정기 점검 시 주문 제출 (false면 보고만)
+
+risk:
+  auto_execute: true
+  max_order_amount: 1000000   # 1회 100만원 초과 → 승인 필요
+  max_daily_amount: 3000000   # 하루 자동 실행 합계 300만원 초과 → 승인 필요
+  max_orders_per_day: 10
+  max_position_weight: 0.35   # 매수 후 한 종목이 전체 자산의 35% 초과 → 거부
+  max_limit_price_deviation: 0.03
+  market_hours_only: true     # 평일 09:00~15:20 KST 외 주문 거부
+  approval_ttl_minutes: 30
+
+# 실시간 시세가 없을 때 쓸 가격 (키움 계좌가 있으면 키움 시세 사용)
+prices:
+  "005930": 71000
+  "000660": 180000
+  "069500": 36000
+  "148070": 115000
