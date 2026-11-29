@@ -53,7 +53,7 @@ git checkout ccr-8bfe6a53-i2n4vy
 ## 6. 모의투자로 검증
 - [ ] `fin-agent status`: 잔고와 비중이 맞게 나오는지 확인
 - [ ] `fin-agent plan`: 주문안이 상식적인지 확인
-- [ ] `fin-agent-discord` 실행 후 아래 항목 확인
+- [ ] 5단계에서 시작한 봇으로 Discord에서 아래 항목 확인 (`fin-agent-discord`를 따로 또 실행하지 마세요. 봇이 두 개 뜹니다)
   - [ ] 채널에 `!status` 입력
   - [ ] 장중에 "키움에서 KODEX 200 1주 사줘" → 모의 체결 확인
   - [ ] 한도를 넘는 주문 → 승인 버튼이 뜨는지 확인
