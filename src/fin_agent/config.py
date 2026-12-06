@@ -91,7 +91,7 @@ class AppConfig:
 class Secrets:
     kiwoom_app_key: str | None
     kiwoom_secret_key: str | None
-    anthropic_model: str
+    claude_model: str | None  # None: Claude Code's default
     agent_effort: str
     discord_token: str | None
     discord_channel_id: int | None
@@ -169,8 +169,8 @@ def load_secrets() -> Secrets:
     return Secrets(
         kiwoom_app_key=os.getenv("KIWOOM_APP_KEY") or None,
         kiwoom_secret_key=os.getenv("KIWOOM_SECRET_KEY") or None,
-        anthropic_model=os.getenv("ANTHROPIC_MODEL", "claude-opus-5-5"),
-        agent_effort=os.getenv("AGENT_EFFORT", "high"),
+        claude_model=os.getenv("CLAUDE_MODEL", "claude-opus-5-5") or None,
+        agent_effort=os.getenv("AGENT_EFFORT") or "high",
         discord_token=os.getenv("DISCORD_BOT_TOKEN") or None,
         discord_channel_id=int(chan) if chan else None,
         discord_allowed_user_ids={int(u) for u in users.replace(" ", "").split(",") if u},

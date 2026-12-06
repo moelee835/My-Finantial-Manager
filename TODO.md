@@ -3,7 +3,7 @@
 코드 작업은 끝났습니다. 아래는 직접 하셔야 하는 일만 모은 목록입니다. 위에서부터 순서대로 진행하세요.
 
 ## 1. 계정 / 키 발급
-- [ ] **Claude API 키** 발급: https://platform.claude.com → API Keys
+- [ ] **Claude Code 로그인**: 봇 PC 터미널에서 `claude auth login` (API 키는 필요 없습니다)
 - [ ] **키움증권 계좌 개설** (비대면)
 - [ ] **키움 REST API 신청**: https://openapi.kiwoom.com
   - [ ] 앱키 / 시크릿키 발급 (처음엔 **모의투자**용)
@@ -30,7 +30,6 @@ git checkout ccr-8bfe6a53-i2n4vy
 - [ ] **PC 절전 끄기** (Windows: 설정 → 시스템 → 전원 → 절전 모드 "안 함"). 절전 중에는 정기 점검과 승인 버튼이 동작하지 않습니다.
 
 ## 3. `.env` 채우기
-- [ ] `ANTHROPIC_API_KEY`
 - [ ] `KIWOOM_APP_KEY`, `KIWOOM_SECRET_KEY`
 - [ ] `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID`, `DISCORD_ALLOWED_USER_IDS`
 

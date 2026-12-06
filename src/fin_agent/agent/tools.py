@@ -92,9 +92,6 @@ TOOLS: list[dict[str, Any]] = [
         }),
     },
 ]
-for _t in TOOLS:
-    _t["strict"] = True
-
 
 class ToolRunner:
     """Executes tool calls and remembers orders created during a turn (for approval buttons)."""

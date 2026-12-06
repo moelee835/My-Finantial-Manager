@@ -277,7 +277,7 @@ def main() -> None:
     if not secrets.discord_allowed_user_ids:
         raise SystemExit("DISCORD_ALLOWED_USER_IDS가 비어 있습니다 (본인 Discord 사용자 ID를 넣어주세요)")
     svc = PortfolioService(load_config(), secrets)
-    agent = PortfolioAgent(svc, secrets.anthropic_model, secrets.agent_effort)
+    agent = PortfolioAgent(svc, secrets.claude_model, secrets.agent_effort)
     build_bot(Ctx(svc, agent, secrets)).run(secrets.discord_token, log_handler=None)
 
 

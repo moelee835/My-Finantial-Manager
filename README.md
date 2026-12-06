@@ -1,6 +1,6 @@
 # My Financial Manager — AI 자산관리 에이전트
 
-Discord에서 대화하면 Claude 기반 에이전트가 할 일 세 가지를 처리합니다.
+Discord에서 대화하면 Claude 기반 에이전트(로컬 Claude Code 사용)가 할 일 세 가지를 처리합니다.
 
 - 주식 보유 현황 파악
 - 전체 자산(증권 계좌 + 예금·펀드) 대비 목표 비중 유지
@@ -17,7 +17,7 @@ Discord에서 대화하면 Claude 기반 에이전트가 할 일 세 가지를 �
 ## 구조
 
 ```
-Discord / CLI ──▶ PortfolioAgent (Claude, tool use)
+Discord / CLI ──▶ PortfolioAgent (Claude Code, tool use)
                      │ tools: get_portfolio, plan_rebalance, place_order, record_manual_fill …
                      ▼
                PortfolioService ──▶ RiskGuard (코드로 강제되는 한도)
@@ -52,9 +52,11 @@ cp .env.example .env                                   # 키 입력
 cp config/portfolio.example.yaml config/portfolio.yaml # 계좌·목표 비중·한도 입력
 ```
 
-### 1) Claude API
-- [platform.claude.com](https://platform.claude.com)에서 API 키를 발급받아 `.env`의 `ANTHROPIC_API_KEY`에 넣습니다.
-- 기본 모델은 `claude-opus-5-5`입니다.
+### 1) Claude Code (API 키 불필요)
+- 에이전트는 봇 PC에 설치·로그인된 **Claude Code**를 [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview)로 불러 씁니다. API 키를 발급받지 않고, 사용량은 로그인한 Claude 구독에서 차감됩니다.
+- 터미널에서 `claude auth login`으로 한 번 로그인해 두면 됩니다. `fin-agent doctor`가 로그인 상태를 확인합니다.
+- Claude Code의 기본 도구(셸, 파일, 웹)는 모두 끄고 이 저장소의 자산관리 도구만 허용합니다. 사용자 설정(CLAUDE.md, 훅, MCP 서버)도 읽지 않습니다.
+- 기본 모델은 `claude-opus-5-5`이며 `.env`의 `CLAUDE_MODEL`로 바꿉니다. 비우면 Claude Code 기본 모델을 씁니다.
 
 ### 2) 키움 REST API
 1. 키움증권 계좌를 비대면으로 개설합니다.

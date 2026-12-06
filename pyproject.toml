@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "AI agent that tracks a stock portfolio, keeps allocation targets and executes rebalancing trades (Kiwoom REST API)"
 requires-python = ">=3.10"
 dependencies = [
-  "anthropic>=2.14,<3",
+  "claude-agent-sdk>=0.2.190,<0.3",
   "discord.py>=2.7,<3",
   "httpx>=0.27",
   "pyyaml>=6",

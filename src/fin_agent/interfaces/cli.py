@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> None:
         svc.set_halt(False, "cli"); print("거래 재개")
     elif args.cmd == "chat":
         from ..agent.agent import PortfolioAgent
-        agent = PortfolioAgent(svc, secrets.anthropic_model, secrets.agent_effort)
+        agent = PortfolioAgent(svc, secrets.claude_model, secrets.agent_effort)
         print("자산관리 에이전트입니다. 종료: Ctrl+D / 'exit'")
         while True:
             try:
@@ -110,10 +110,12 @@ def doctor(config_path: str, secrets) -> int:
         check(False, f"{config_path} 읽기 실패: {e}", "config/portfolio.example.yaml 을 복사해서 수정하세요")
         return problems
 
+    print("Claude Code (API 키 대신 이 PC의 로그인 사용)")
+    from ..agent.agent import claude_login_status
+    ok, desc = claude_login_status()
+    check(ok, f"Claude Code: {desc}", "터미널에서 `claude auth login` 실행")
+
     print("키 / 토큰 (.env)")
-    import os
-    check(bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")), "ANTHROPIC_API_KEY",
-          "platform.claude.com 에서 발급")
     kiwoom = [a for a in cfg.accounts if a.broker == "kiwoom"]
     if kiwoom:
         check(bool(secrets.kiwoom_app_key and secrets.kiwoom_secret_key), "KIWOOM_APP_KEY / KIWOOM_SECRET_KEY")
